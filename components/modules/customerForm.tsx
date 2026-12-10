@@ -28,7 +28,7 @@ const formSchema = z.object({
   country: z.string(),
   pincode: z.string(),
   dob: z.string({
-    required_error: "A date of birth is required.",
+    error: "A date of birth is required.",
   }).optional()
 })
 

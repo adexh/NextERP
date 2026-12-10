@@ -1,5 +1,5 @@
 import { FormField, FormLabel, FormItem, FormControl, FormMessage } from "../ui/form"
-import { Control, UseFormSetValue } from "react-hook-form"
+import { Control, FieldValues, Path, UseFormSetValue } from "react-hook-form"
 import { Button } from "../ui/button"
 import { Popover, PopoverTrigger, PopoverContent } from "../ui/popover"
 import { cn } from "@/lib/utils"
@@ -12,9 +12,9 @@ import {
 } from "@/components/ui/command"
 import { ChevronsUpDown, CheckIcon } from "lucide-react"
 
-interface DropDownSearchProps {
-  control: Control<any>
-  name: string
+interface DropDownSearchProps<T extends FieldValues> {
+  control: Control<T>
+  name: Path<T>
   label: string,
   noValueMsg?: string
   placeholder?: string
@@ -22,7 +22,7 @@ interface DropDownSearchProps {
   setValue: UseFormSetValue<any>
 }
 
-export const DropDownSearch: React.FC<DropDownSearchProps> = ({control, name, label, setValue, placeholder = "Select Value",  noValueMsg = "No Value found", dropdownArray }: DropDownSearchProps) => (
+export const DropDownSearch = <T extends FieldValues,>({control, name, label, setValue, placeholder = "Select Value",  noValueMsg = "No Value found", dropdownArray }: DropDownSearchProps<T>) => (
   <FormField
     control={control}
     name={name}
@@ -63,7 +63,7 @@ export const DropDownSearch: React.FC<DropDownSearchProps> = ({control, name, la
                       value={val.value}
                       key={val.id}
                       onSelect={() => {
-                        setValue(name,val.id)
+                        setValue(name as string, val.id)
                       }}
                     >
                       {val.value}

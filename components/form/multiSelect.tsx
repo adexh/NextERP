@@ -1,5 +1,5 @@
 import { FormField, FormLabel, FormItem, FormControl, FormMessage } from "../ui/form"
-import { Control, UseFormSetValue } from "react-hook-form"
+import { Control, FieldValues, Path, UseFormSetValue } from "react-hook-form"
 import { Button } from "../ui/button"
 import { Popover, PopoverTrigger, PopoverContent } from "../ui/popover"
 import { cn } from "@/lib/utils"
@@ -12,9 +12,9 @@ import {
 } from "@/components/ui/command"
 import { ChevronsUpDown as CaretSortIcon, CheckIcon } from "lucide-react"
 
-interface MultiSelectProps {
-  control: Control<any>
-  name: string
+interface MultiSelectProps<T extends FieldValues> {
+  control: Control<T>
+  name: Path<T>
   label: string,
   noValueMsg?: string
   placeholder?: string
@@ -23,11 +23,11 @@ interface MultiSelectProps {
   setValue: UseFormSetValue<any>
 }
 
-export const MultiSelect: React.FC<MultiSelectProps> = ({control, name, label, isSelected, setValue, placeholder = "Select Value",  noValueMsg = "No Value found", dropdownArray }: MultiSelectProps) =>{
+export const MultiSelect = <T extends FieldValues,>({control, name, label, isSelected, setValue, placeholder = "Select Value",  noValueMsg = "No Value found", dropdownArray }: MultiSelectProps<T>) =>{
   return (
     <FormField
     control={control}
-    name="projects"
+    name={name}
     render={({ field }) => (
       <FormItem className="flex flex-col">
         <FormLabel>{label}</FormLabel>
@@ -60,7 +60,7 @@ export const MultiSelect: React.FC<MultiSelectProps> = ({control, name, label, i
                     disabled={projectExist}
                     onSelect={() => {
                       const array = isSelected(name);
-                      setValue(name, array ? [ ...array, val] : [])
+                      setValue(name as string, array ? [ ...array, val] : [])
                     }}
                     className={cn(projectExist ? " text-gray-500" : "")}
                   >

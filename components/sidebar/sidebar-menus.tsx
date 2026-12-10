@@ -2,19 +2,18 @@
 import SidebarMenu from "./menu";
 import { usePathname } from "next/navigation";
 import toast from "react-hot-toast";
-import { useRecoilState } from "recoil";
-import { modulesState, moduleLoadingState } from "atoms/modules-atom";
+import { useModulesState, useModuleLoadingState } from "atoms/modules-atom";
 import LoadingDots from "../loading-dots";
 import { useEffect } from "react";
 
 const SidebarMenus = () => {
   let pathname = usePathname()
 
-  const [ loading, setLoading ] = useRecoilState(moduleLoadingState);
+  const [ loading, setLoading ] = useModuleLoadingState();
 
   pathname = "/" + pathname.split('/')[1];
 
-  const [menus, setMenus] = useRecoilState(modulesState);
+  const [menus, setMenus] = useModulesState();
 
   useEffect(() => {
     const fetchData = async () => {

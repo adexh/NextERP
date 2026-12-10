@@ -1,3 +1,3 @@
-export default function Page({ params }: { params: { userId: string } }) {
-  return <div className="">My Post: {params.userId}</div>
+export default async function Page({ params }: { params: Promise<{ userId: string }> }) {
+  return <div className="">My Post: {(await params).userId}</div>
 }

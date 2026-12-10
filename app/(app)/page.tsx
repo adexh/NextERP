@@ -1,11 +1,10 @@
 "use client"
-import { useRecoilState } from "recoil";
-import { modulesState, moduleLoadingState } from "atoms/modules-atom";
+import { useModulesState, useModuleLoadingState } from "atoms/modules-atom";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
 export default function Home() {
-  const [menus, ] = useRecoilState(modulesState);
+  const [menus, ] = useModulesState();
   const router = useRouter();
   
   useEffect( ()=> {

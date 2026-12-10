@@ -1,7 +1,6 @@
 "use client"
 import Link from "next/link";
-import { useRecoilValue } from "recoil";
-import { moduleLoadingState, modulesState, ISubMenu } from "atoms/modules-atom";
+import { useModuleLoadingState, useModulesState, ISubMenu } from "atoms/modules-atom";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -19,8 +18,8 @@ let interval:NodeJS.Timeout;
 export default function Settings() {
 
   const [cards, setCards] = useState<ISubMenu[]>();
-  const menus = useRecoilValue(modulesState);
-  const menusLoading = useRecoilValue(moduleLoadingState);
+  const menus = useModulesState()[0];
+  const menusLoading = useModuleLoadingState()[0];
 
   useEffect(() => {
     if (!menusLoading) {
