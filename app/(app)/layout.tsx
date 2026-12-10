@@ -4,7 +4,7 @@ import { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { Toaster } from "react-hot-toast";
 import AuthProvider from "@/components/auth-provider";
-import RecoilProvider from "@/components/recoil-provider";
+import { ModulesProvider } from "atoms/modules-atom";
 import { auth } from "@/lib/auth";
 import Header from "@/components/header";
 import Sidebar from "@/components/sidebar/sidebar";
@@ -42,14 +42,14 @@ export default async function RootLayout({
 }) {
   const session = await auth()
 
-  const headersList = headers()
+  const headersList = await headers()
   const pathname = "/" + headersList.get('x-pathname')?.split('/')[1];
 
   return (
     <html lang="en">
       <body className={inter.variable}>
         <Toaster />
-        <RecoilProvider>
+        <ModulesProvider>
           <AuthProvider session={session}>
             <div className="h-screen w-screen overflow-hidden">
               <Header />
@@ -65,7 +65,7 @@ export default async function RootLayout({
               </div>
             </div>
           </AuthProvider>
-        </RecoilProvider>
+        </ModulesProvider>
       </body>
     </html>
   );

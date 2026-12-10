@@ -52,10 +52,10 @@ const formSchema = z.object({
   country: z.string(),
   pincode: z.string().optional(),
   dob: z.string({
-    required_error: "A date of birth is required.",
+    error: "A date of birth is required.",
   }).optional(),
   doj: z.string({
-    required_error: "Date of Joining is required."
+    error: "Date of Joining is required."
   }),
   dor: z.string().optional(),
   designation: z.string()
